@@ -1,50 +1,58 @@
 {
     "name": "pishift/chebeka-laravel",
-    "description": "Laravel integration for Chebeka: config, facade and a signed webhook route that fires events.",
+    "description": "Accept Bankily, Sedad, BimBank and BCI Pay in Mauritania from Laravel, with Chebeka.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "keywords": [
         "chebeka",
-        "payments",
         "laravel",
+        "payments",
         "mauritania",
         "bankily",
-        "sedad"
+        "sedad",
+        "mobile-money"
     ],
     "homepage": "https://chebeka.app/docs",
     "require": {
         "php": "^8.2",
+        "ext-json": "*",
+        "guzzlehttp/guzzle": "^7.8|^8.0",
         "illuminate/contracts": "^11.0|^12.0|^13.0",
-        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
         "illuminate/routing": "^11.0|^12.0|^13.0",
-        "pishift/chebeka-php": "^0.1"
+        "illuminate/support": "^11.0|^12.0|^13.0"
     },
     "require-dev": {
         "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpstan/phpstan": "^2.1",
         "phpunit/phpunit": "^11.5"
+    },
+    "conflict": {
+        "pishift/chebeka-php": "*"
     },
     "autoload": {
         "psr-4": {
-            "PiShift\\Chebeka\\Laravel\\": "src/"
+            "PiShift\\Chebeka\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "PiShift\\Chebeka\\Laravel\\Tests\\": "tests/"
+            "PiShift\\Chebeka\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "PiShift\\Chebeka\\Laravel\\ChebekaServiceProvider"
+                "PiShift\\Chebeka\\ChebekaServiceProvider"
             ],
             "aliases": {
-                "Chebeka": "PiShift\\Chebeka\\Laravel\\Facades\\Chebeka"
+                "Chebeka": "PiShift\\Chebeka\\Facades\\Chebeka"
             }
         }
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress"
     },
     "config": {
         "sort-packages": true

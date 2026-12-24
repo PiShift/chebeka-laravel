@@ -1,12 +1,11 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel;
+namespace PiShift\Chebeka;
 
-use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\Foundation\CachesRoutes;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
-use PiShift\Chebeka\Chebeka;
-use PiShift\Chebeka\Laravel\Http\WebhookController;
+use PiShift\Chebeka\Http\WebhookController;
 use RuntimeException;
 
 class ChebekaServiceProvider extends ServiceProvider
@@ -15,9 +14,9 @@ class ChebekaServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../config/chebeka.php', 'chebeka');
 
-        $this->app->singleton(Chebeka::class, function (Application $app): Chebeka {
+        $this->app->singleton(Chebeka::class, function (): Chebeka {
             /** @var array<string, mixed> $config */
-            $config = $app['config']['chebeka'];
+            $config = config('chebeka');
             $key = $config['secret_key'] ?? null;
 
             if (! is_string($key) || $key === '') {
@@ -53,7 +52,7 @@ class ChebekaServiceProvider extends ServiceProvider
             return;
         }
 
-        if ($this->app->routesAreCached()) {
+        if ($this->app instanceof CachesRoutes && $this->app->routesAreCached()) {
             return;
         }
 

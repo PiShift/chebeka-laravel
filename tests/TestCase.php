@@ -1,6 +1,6 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Tests;
+namespace PiShift\Chebeka\Tests;
 
 use Orchestra\Testbench\TestCase as Orchestra;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Events;
+namespace PiShift\Chebeka\Events;
 
 use PiShift\Chebeka\Resources\Event;
 use PiShift\Chebeka\Resources\Payment;

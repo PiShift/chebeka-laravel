@@ -1,11 +1,11 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Tests;
+namespace PiShift\Chebeka\Tests;
 
 use Illuminate\Support\Facades\Event;
-use PiShift\Chebeka\Laravel\Events\PaymentFailed;
-use PiShift\Chebeka\Laravel\Events\PaymentPaid;
-use PiShift\Chebeka\Laravel\Events\WebhookReceived;
+use PiShift\Chebeka\Events\PaymentFailed;
+use PiShift\Chebeka\Events\PaymentPaid;
+use PiShift\Chebeka\Events\WebhookReceived;
 
 final class WebhookRouteTest extends TestCase
 {

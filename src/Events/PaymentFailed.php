@@ -1,6 +1,6 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Events;
+namespace PiShift\Chebeka\Events;
 
 /**
  * The wallet refused the payment. $payment->failureCode says why.

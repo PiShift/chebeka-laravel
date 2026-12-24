@@ -1,6 +1,6 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Facades;
+namespace PiShift\Chebeka\Facades;
 
 use Illuminate\Support\Facades\Facade;
 use PiShift\Chebeka\Services\AccountService;

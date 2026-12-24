@@ -1,13 +1,13 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Tests;
+namespace PiShift\Chebeka\Tests;
 
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 use PiShift\Chebeka\Chebeka;
-use PiShift\Chebeka\Laravel\ChebekaServiceProvider;
-use PiShift\Chebeka\Laravel\Facades\Chebeka as ChebekaFacade;
+use PiShift\Chebeka\ChebekaServiceProvider;
+use PiShift\Chebeka\Facades\Chebeka as ChebekaFacade;
 use PiShift\Chebeka\Services\CheckoutSessionService;
 use RuntimeException;
 

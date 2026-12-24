@@ -1,6 +1,6 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Events;
+namespace PiShift\Chebeka\Events;
 
 /**
  * The customer didn't pay in time.

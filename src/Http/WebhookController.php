@@ -1,13 +1,13 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Http;
+namespace PiShift\Chebeka\Http;
 
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use PiShift\Chebeka\Events\PaymentEvent;
+use PiShift\Chebeka\Events\WebhookReceived;
 use PiShift\Chebeka\Exceptions\SignatureVerificationException;
-use PiShift\Chebeka\Laravel\Events\PaymentEvent;
-use PiShift\Chebeka\Laravel\Events\WebhookReceived;
 use PiShift\Chebeka\Webhook;
 use UnexpectedValueException;
 
@@ -31,7 +31,7 @@ class WebhookController
         try {
             $event = Webhook::constructEvent(
                 $request->getContent(),
-                $request->header(Webhook::SIGNATURE_HEADER),
+                $request->headers->get(Webhook::SIGNATURE_HEADER),
                 $secret,
                 (int) config('chebeka.webhook.tolerance', Webhook::DEFAULT_TOLERANCE),
             );

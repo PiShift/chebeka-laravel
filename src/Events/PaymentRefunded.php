@@ -1,6 +1,6 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Events;
+namespace PiShift\Chebeka\Events;
 
 /**
  * The payment was refunded from the dashboard.

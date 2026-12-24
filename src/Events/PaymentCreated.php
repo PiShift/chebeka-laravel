@@ -1,6 +1,6 @@
 <?php
 
-namespace PiShift\Chebeka\Laravel\Events;
+namespace PiShift\Chebeka\Events;
 
 /**
  * A payment was created.
