@@ -1,0 +1,53 @@
+{
+    "name": "pishift/chebeka-laravel",
+    "description": "Laravel integration for Chebeka: config, facade and a signed webhook route that fires events.",
+    "type": "library",
+    "license": "proprietary",
+    "keywords": [
+        "chebeka",
+        "payments",
+        "laravel",
+        "mauritania",
+        "bankily",
+        "sedad"
+    ],
+    "homepage": "https://chebeka.app/docs",
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/routing": "^11.0|^12.0|^13.0",
+        "pishift/chebeka-php": "^0.1"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "PiShift\\Chebeka\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PiShift\\Chebeka\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "PiShift\\Chebeka\\Laravel\\ChebekaServiceProvider"
+            ],
+            "aliases": {
+                "Chebeka": "PiShift\\Chebeka\\Laravel\\Facades\\Chebeka"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
